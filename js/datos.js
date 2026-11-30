@@ -237,6 +237,13 @@ STOCK.forEach(t=>{if(t.m==='6110M')t.anos='2020'});
 // 6910 Premium (Manu, 20-11-2026): serie 6010; 140 CV según tractordata / OCDE (Manu había puesto 135)
 STOCK.forEach(t=>{if(t.m==='6910 Premium'){t.mot='6 cil. 6,8 L';t.tr='PowrQuad / AutoQuad';t.anos='1997–2002'}});
 STOCK.forEach(t=>{if(t.m==='6090MC'){t.mot='4 cil. 4,5 L';t.tr='PowrQuad'}});
+// Transmisión real de NUESTROS tractores (Manu, 30-11-2026): sale del «cambio X» de cada unidad en UNI; si difieren o falta en alguna, «Según tractor (ver cada uno)»
+var TR_FIJA={'6135R':'PowrQuad'};
+STOCK.forEach(t=>{const us=(UNI[t.m]||[]).filter(u=>!u[3]);if(!us.length)return;
+  if(TR_FIJA[t.m]){t.tr=TR_FIJA[t.m];return}
+  const cs=us.map(u=>{const r=/cambio ([A-Z][A-Za-zÀ-ÿ]+(?: Plus)?)/i.exec(u[2]||'');return r?r[1]:''});
+  if(cs.every(c=>!c))return; const dif=[...new Set(cs)];
+  t.tr=dif.length===1?dif[0]:'Según tractor (ver cada uno)'});
 STOCK.forEach(t=>{if(t.m==='7920'){t.mot='6 cil. 8,1 L';t.anos='2003–2006'}});
 // 7820: cuatro tractores iguales con las mismas fotos (Dani, 14-11-2026)
 STOCK.forEach(t=>{if(t.m==='7820')t.u.forEach(x=>{if(!x.fotos.length)x.fotos=t.u[0].fotos.slice()})});
