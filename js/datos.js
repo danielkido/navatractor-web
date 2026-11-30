@@ -181,7 +181,7 @@ var CVOK={'3350':110,'2450M':80,'Massey Ferguson 4260':110,'5720':80,'6920 S':16
 // [modelo, unidad (0 = la primera), precio de antes, precio de oferta]
 // OFERTAS_ON:false -> la web sigue con los precios de ahora. Ponerlo a true el día que Manu avise.
 // El precio de oferta se queda para siempre; el de antes sale tachado solo hasta TACHADO_HASTA (incluido).
-var OFERTAS_ON=true, TACHADO_HASTA='2026-12-01';
+var OFERTAS_ON=true, TACHADO_HASTA='2026-12-05';  // Manu 30-11: ampliadas hasta el sábado 5 (puertas abiertas)
 var OFERTAS=[['6215R',0,75000,73000],['6190R',0,65000,62000],['6175R',0,74000,70000],['6170R',0,64000,58000],
  ['6155R',0,75000,68000],['6155R',2,73000,72000],['6155R',3,70000,68000],['6135R',0,56000,53000],['6135R',1,56000,52000],
  ['7820',0,60000,54000],  // Manu 23-11: solo el tractor 1 del 7820
@@ -255,5 +255,5 @@ STOCK.forEach(t=>{
 // ===== DÍA DE NAVE: el día que Javi está en la nave de Pinarejo =====
 // Para anunciar otro día, cambia la fecha (AAAA-MM-DD). Para quitar el aviso, pon activo:false.
 // El aviso se oculta solo al día siguiente de la fecha.
-var DIA_NAVE={activo:false,fecha:'2026-12-05'};  // 5-12 sin confirmar: activar cuando Manu lo diga
-var BLACK_FRIDAY={activo:true,hasta:'2026-12-01'};  // banner Black Friday: «Próximamente» hasta que OFERTAS_ON=true; se quita solo el 2-12 (Manu, 22-11: ofertas hasta el martes 1-12 incluido)
+var DIA_NAVE={activo:true,fecha:'2026-12-05'};  // puertas abiertas sábado 5-12 (Manu, 30-11-2026)
+var BLACK_FRIDAY={activo:true,hasta:'2026-12-05'};  // banner Black Friday: «Próximamente» hasta que OFERTAS_ON=true; se quita solo el 2-12 (Manu, 22-11: ofertas hasta el martes 1-12 incluido)
