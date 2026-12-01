@@ -112,7 +112,7 @@ STOCK.push(...[
  ['5100R','oc',1,100,0,'4 cil. 4,5 L','PowrQuad Plus / AutoQuad','2008–2013','','',0,'5100r'],
  ['2450M','oc',1,65,0,'4 cil. 3,9 L','Synchron 16/8','1987–1994','Clásico','',0,'2450m'],
  ['New Holland TD5050','oc',1,100,0,'4 cil. 4,5 L','12×12 inversor','2006–2012','','',0,'td5050','New Holland'],
- ['Massey Ferguson 4260','oc',1,80,0,'4 cil. 4,0 L','Inversor mecánico','1997–2003','Pala','',0,'mf4260','Massey Ferguson'],
+ ['Massey Ferguson 4260','oc',1,80,0,'4 cil. 4,0 L','Inversor mecánico','1997–2003','Pala Tenias','',0,'mf4260','Massey Ferguson'],
  ['Remolque Griselda','oc',1,0,0,'','','','Basculante de dos ejes','',0,'griselda','Griselda']
 ].map(a=>({m:a[0],s:a[1],uds:a[2],cv:a[3],cvmax:a[4],mot:a[5],tr:a[6],anos:a[7],extra:a[8],img:GAL2[a[11]][0],fotos:GAL2[a[11]],dest:false,st:'ok',used:true,marca:a[12]||''})));
 STOCK.forEach(t=>{if(t.s==='tel'){t.desc='Manipuladora telescópica de ocasión · granja, paja y carga'}});
@@ -166,7 +166,7 @@ var UNI={
  '3350':[[0,0,'']],
  '2450M':[[11000,12000,'Excéntricas (eje trasero elevado)']],  // unas 11.000 h (Manu, 27-11-2026)
  'New Holland TD5050':[[0,0,'']],
- 'Massey Ferguson 4260':[[0,17000,'Pala']],
+ 'Massey Ferguson 4260':[[0,17000,'Pala Tenias']],
  // altas 27-11-2026 (Manu): entran durante el Black Friday -> su precio es el de oferta y el de antes +2.500 €
  '6090MC':[[5700,51000,'Pala John Deere, 2 neumáticos traseros nuevos, cambio PowrQuad']],
  '5090GH':[[0,25000,'']],  // horas y extras: pendientes de Manu
