@@ -165,7 +165,7 @@ var UNI={
  '5100R':[[3000,38000,'',1],[3000,39000,'Pala John Deere']],
  '3350':[[0,0,'']],
  '2450M':[[11000,12000,'Excéntricas (eje trasero elevado)']],  // unas 11.000 h (Manu, 27-11-2026)
- 'New Holland TD5050':[[0,0,'']],
+ 'New Holland TD5050':[[0,15000,'']],
  'Massey Ferguson 4260':[[0,17000,'Pala Tenias']],
  // altas 27-11-2026 (Manu): entran durante el Black Friday -> su precio es el de oferta y el de antes +2.500 €
  '6090MC':[[5700,51000,'Pala John Deere, 2 neumáticos traseros nuevos, cambio PowrQuad']],
