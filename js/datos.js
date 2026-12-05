@@ -169,7 +169,7 @@ var UNI={
  'Massey Ferguson 4260':[[0,17000,'Pala Tenias']],
  // altas 27-11-2026 (Manu): entran durante el Black Friday -> su precio es el de oferta y el de antes +2.500 €
  '6090MC':[[5700,51000,'Pala John Deere, 2 neumáticos traseros nuevos, cambio PowrQuad']],
- '5090GH':[[0,25000,'']],  // horas y extras: pendientes de Manu
+ '5090GH':[[6000,26000,'']],  // Dani 05-12: 6.000 h, 26.000 € (dictado «2600»)
  // altas 05-12-2026 (Dani, dictado; «PowerQuest/Power Quad» = PowrQuad)
  '6140R':[[6000,53000,'Suspensión delantera, suspensión en cabina, cambio PowrQuad, asiento neumático, asiento del acompañante']],
  '6115R':[[6200,54000,'Suspensión delantera, cambio PowrQuad']],
