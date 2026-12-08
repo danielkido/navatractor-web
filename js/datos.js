@@ -282,3 +282,20 @@ STOCK.forEach(t=>{
 // El aviso se oculta solo al día siguiente de la fecha.
 var DIA_NAVE={activo:true,fecha:'2026-12-05'};  // puertas abiertas sábado 5-12 (Manu, 30-11-2026)
 var BLACK_FRIDAY={activo:true,hasta:'2026-12-05'};  // banner Black Friday: «Próximamente» hasta que OFERTAS_ON=true; se quita solo el 2-12 (Manu, 22-11: ofertas hasta el martes 1-12 incluido)
+
+// ===== «RECIÉN LLEGADOS» (portada): fecha de alta de cada tractor =====
+// Al subir un tractor nuevo a la web, añade aquí ARRIBA una línea [fecha de alta, modelo, unidad (0 = la primera)].
+// La portada enseña sola los 12 últimos (más reciente primero) que tengan fotos y no estén vendidos, y pasan solos como un carrusel.
+// Dentro del mismo día manda el orden de esta lista (primero John Deere, luego otras marcas).
+var ALTAS=[
+ ['2026-12-05','8430',0],['2026-12-05','7230R',0],['2026-12-05','6140R',0],['2026-12-05','6115R',0],
+ ['2026-12-05','6530',0],['2026-12-05','6130',0],['2026-12-05','6120',0],['2026-12-05','6610',0],['2026-12-05','5075E',0],
+ ['2026-12-05','Fendt 410 Vario',0],['2026-12-05','Fendt 714 Vario',0],['2026-12-05','Fendt Favorit 716 Vario',0],
+ ['2026-12-05','New Holland TM175',0],['2026-12-05','JCB Fastrac 2150',0],['2026-12-05','John Deere 3800',0],
+ ['2026-11-27','6090MC',0],['2026-11-27','6430 Premium',1],['2026-11-27','5090GH',0],['2026-11-27','Renault Ares 640 RZ',0],
+ ['2026-11-22','6820',3],
+ ['2026-11-20','6630 Premium',1],['2026-11-20','6910 Premium',0],
+ ['2026-11-19','6930 Premium',1],['2026-11-19','6420 S',2],
+ ['2026-11-14','7920',0],['2026-11-14','6210R',1],['2026-11-14','7920',1],['2026-11-14','6105R',0],['2026-11-14','7820',0],
+ ['2026-11-14','6110M',0],['2026-11-14','6125M',1],['2026-11-14','6420 S',0]
+];
