@@ -163,7 +163,7 @@ var UNI={
  '5720':[[7100,38000,'Pala MX'],[7600,39000,'Pala John Deere, 4 neumáticos nuevos']],
  '5125R':[[9000,41000,'Suspensión delantera, creeper, anclajes de pala John Deere']],
  '5100R':[[3000,38000,'',1],[3000,39000,'Pala John Deere']],
- '3350':[[0,0,'']],
+ '3350':[[11000,15000,'']],  // Manu 09-12: 11.000 h y 15.000 €
  '2450M':[[11000,12000,'Excéntricas (eje trasero elevado)']],  // unas 11.000 h (Manu, 27-11-2026)
  'New Holland TD5050':[[0,15000,'']],
  'Massey Ferguson 4260':[[0,17000,'Pala Tenias']],
@@ -177,18 +177,22 @@ var UNI={
  '8430':[[8500,75000,'Tripuntal, suspensión delantera, cambio AutoPowr']],
  '6530':[[9000,38000,'2 neumáticos delanteros nuevos']],
  '6130':[[8000,37500,'']],
- '6120':[[0,37000,'Pala MX']],  // horas: pendientes
- '6610':[[0,24000,'']],  // horas: pendientes
+ '6120':[[8000,37000,'Pala MX']],  // Manu 09-12: 8.000 h; es 6120, no 6120M
+ '6610':[[12000,24000,'']],  // Manu 09-12: 12.000 h
  '5075E':[[4000,30000,'Seminuevo']],
- 'Fendt 410 Vario':[[0,33000,'Pala Fendt']],  // horas: pendientes
- 'Fendt 714 Vario':[[0,32000,'']],
- 'Fendt Favorit 716 Vario':[[0,32000,'']],
- 'New Holland TM175':[[0,27000,'']],
- 'JCB Fastrac 2150':[[0,36000,'']],
+ 'Fendt 410 Vario':[[9000,33000,'Pala Fendt']],  // horas: Manu 09-12
+ 'Fendt 714 Vario':[[9000,32000,'']],
+ 'Fendt Favorit 716 Vario':[[13000,32000,'']],
+ 'New Holland TM175':[[11000,27000,'']],
+ 'JCB Fastrac 2150':[[9000,36000,'']],
  'John Deere 3800':[[0,30000,'']],  // telescópica
- 'Renault Ares 640 RZ':[[0,30000,'Pala Tenias Evolution TE30 nueva']],
+ 'Renault Ares 640 RZ':[[12000,30000,'Pala Tenias Evolution TE30 nueva']],
  'Merlo':[[0,26000,'',1]],  // VENDIDA (Manu, 27-11-2026)
- 'JCB':[[0,36000,''],[0,36000,''],[0,36000,'']]
+ 'JCB':[[6000,36000,''],[8000,36000,''],[8000,36000,'']],  // Manu 09-12: una de 6.000 h y las otras de 8.000 h (Javier confirma si hay tercera)
+ // altas 09-12-2026 (Manu): fotos del 05-12; año y extras pendientes
+ '6800':[[10000,24000,'']],
+ '4755':[[0,0,'']],  // horas y precio: pendientes de Javier
+ '4255':[[0,0,'']]  // horas y precio: pendientes de Javier (¿uno o dos?)
 };
 // Nombres nuevos (se conserva la URL de siempre) y CV corregidos
 var RENOMBRA={'6930':'6930 Premium','6630':'6630 Premium','6330':'6330 Premium','6220':'6220 Premium'};
@@ -210,7 +214,7 @@ if(OFERTAS_ON)OFERTAS.forEach(([m,i,a,n])=>{const u=UNI[m]&&UNI[m][i];if(u&&(u[1
 STOCK=STOCK.filter(t=>t.m!=='7720'&&t.m!=='Remolque Griselda');
 STOCK.forEach(t=>{if(RENOMBRA[t.m]){t.slug=t.m;t.m=RENOMBRA[t.m]}});
 STOCK.push(...[
- ['6210R',210],['6105R',105],['7920',240],['6110M',110],['6420 S',130],['6150M',150],['6220 SE',100],['6230 Premium',110],['Renault Ares 640 RZ',130,'Renault'],['6910 Premium',140],['6090MC',90],['5090GH',90],['6140R',140],['6115R',115],['7230R',230],['8430',295],['6530',135],['6130',95],['6120',80],['6610',115],['5075E',75],['Fendt 410 Vario',100,'Fendt'],['Fendt 714 Vario',140,'Fendt'],['Fendt Favorit 716 Vario',160,'Fendt'],['New Holland TM175',175,'New Holland'],['JCB Fastrac 2150',150,'JCB']
+ ['6210R',210],['6105R',105],['7920',240],['6110M',110],['6420 S',130],['6150M',150],['6220 SE',100],['6230 Premium',110],['Renault Ares 640 RZ',130,'Renault'],['6910 Premium',140],['6090MC',90],['5090GH',90],['6140R',140],['6115R',115],['7230R',230],['8430',295],['6530',135],['6130',95],['6120',80],['6610',115],['5075E',75],['Fendt 410 Vario',100,'Fendt'],['Fendt 714 Vario',140,'Fendt'],['Fendt Favorit 716 Vario',160,'Fendt'],['New Holland TM175',175,'New Holland'],['JCB Fastrac 2150',150,'JCB'],['4755',190],['4255',140],['6800',100]
 ].map(a=>({m:a[0],s:'oc',cv:a[1],cvmax:0,mot:'',tr:'',anos:'',extra:'',img:'',fotos:[],dest:false,st:'ok',used:true,marca:a[2]||'',nuevo:true})));
 STOCK.push({m:'John Deere 3800',s:'tel',cv:0,cvmax:0,mot:'',tr:'',anos:'',extra:'',img:'',fotos:[],dest:false,st:'ok',used:true,marca:'',nuevo:true,desc:'Manipuladora telescópica de ocasión · granja, paja y carga'});  // 05-12-2026
 STOCK.forEach(t=>{
@@ -239,12 +243,12 @@ ACC={
 STOCK.forEach(t=>{t.conPala=t.u.some(x=>!x.vendido&&x.extras.some(e=>/^pala /i.test(e)))});
 
 // Fotos por unidad del paquete de Manuel (28-10-2026), en img/u/<carpeta>/NN.jpg (la 01 es la portada)
-var FU={"6430-premium-2":13,"6090mc":5,"6140r":4,"6115r":3,"7230r":4,"8430":2,"6530":4,"6130":4,"6120":4,"6610":3,"5075e":3,"fendt-410-vario":3,"fendt-714-vario":2,"fendt-favorit-716-vario":2,"new-holland-tm175":4,"jcb-fastrac-2150":4,"telescopica-jd-3800":3,"5090gh":5,"6330-premium":8,"6920s":9,"6820-4":10,"6630-2":13,"6910-premium":15,"6420s-3":9,"6930-2":13,"5100r":3,"5125r":10,"5720":7,"6110rc":14,"6125m":3,"6125m-2":6,"6135r":13,"6155r":8,"6220":11,"6250r":9,"6430-premium":13,"6620":13,"7530-premium":15,"7820":11,"telescopica-merlo":6,"5100r-2":3,"5720-2":11,"6115m-2":8,"6135r-2":9,"6150m":8,"6155r-2":11,"6155r-3":11,"6110m":5,"7920":6,"7920-2":6,"6105r":8,"6170r":6,"6175r":6,"6195r":6,"6195r-2":11,"6210r":14,"6210r-2":3,"6215r":5,"6215r-2":10,"6220-2":6,"6220-se":13,"6230-premium":12,"6520-2":6,"6620-2":10,"6620-3":8,"7530-premium-2":9,"renault-ares-640-rz":6,"telescopica-jcb-2":10,"telescopica-jcb-3":5,"6215r-3":10,"6215r-4":9,"6215r-5":8};
+var FU={"6430-premium-2":13,"6090mc":5,"6140r":4,"6115r":3,"7230r":4,"8430":2,"6530":4,"6130":4,"6120":4,"6610":3,"5075e":3,"fendt-410-vario":3,"fendt-714-vario":2,"fendt-favorit-716-vario":2,"new-holland-tm175":4,"jcb-fastrac-2150":4,"telescopica-jd-3800":3,"5090gh":5,"6330-premium":8,"6920s":9,"6820-4":10,"6630-2":13,"6910-premium":15,"6420s-3":9,"6930-2":13,"5100r":3,"5125r":10,"5720":7,"6110rc":14,"6125m":3,"6125m-2":6,"6135r":13,"6155r":8,"6220":11,"6250r":9,"6430-premium":13,"6620":13,"7530-premium":15,"7820":11,"telescopica-merlo":6,"5100r-2":3,"5720-2":11,"6115m-2":8,"6135r-2":9,"6150m":8,"6155r-2":11,"6155r-3":11,"6110m":5,"7920":6,"7920-2":6,"6105r":8,"6170r":6,"6175r":6,"6195r":6,"6195r-2":11,"6210r":14,"6210r-2":3,"6215r":5,"6215r-2":10,"6220-2":6,"6220-se":13,"6230-premium":12,"6520-2":6,"6620-2":10,"6620-3":8,"7530-premium-2":9,"renault-ares-640-rz":6,"telescopica-jcb-2":10,"telescopica-jcb-3":5,"6215r-3":10,"6215r-4":9,"6215r-5":8,"4755":3,"4255":3,"6800":3};
 var FU_MAPA={'6330-premium':['6330 Premium',0],'6920s':['6920 S',0],'6820-4':['6820',3],'6630-2':['6630 Premium',1],'6910-premium':['6910 Premium',0],'6420s-3':['6420 S',2],'6930-2':['6930 Premium',1],'5100r':['5100R',0],'5100r-2':['5100R',1],'5125r':['5125R',0],'5720':['5720',0],'5720-2':['5720',1],'6110rc':['6110RC',0],'6125m':['6125M',0],'6125m-2':['6125M',1],'6115m-2':['6115M',1],
  '6135r':['6135R',0],'6135r-2':['6135R',1],'6150m':['6150M',0],'6155r':['6155R',0],'6155r-2':['6155R',1],'6155r-3':['6155R',2],'6110m':['6110M',0],'7920':['7920',0],'7920-2':['7920',1],'6105r':['6105R',0],'6170r':['6170R',0],'6175r':['6175R',0],'6195r':['6195R',0],'6195r-2':['6195R',1],'6210r':['6210R',0],'6210r-2':['6210R',1],'6215r':['6215R',0],'6215r-2':['6215R',1],'6215r-3':['6215R',2],'6215r-4':['6215R',3],'6215r-5':['6215R',4],
  '6220':['6220 Premium',0],'6220-2':['6220 Premium',1],'6220-se':['6220 SE',0],'6230-premium':['6230 Premium',0],'6250r':['6250R',0],'6430-premium':['6430 Premium',0],'6520-2':['6520',1],
  '6620':['6620',0],'6620-2':['6620',1],'6620-3':['6620',2],'7530-premium':['7530 Premium',0],'7530-premium-2':['7530 Premium',1],'7820':['7820',0],
- 'renault-ares-640-rz':['Renault Ares 640 RZ',0],'telescopica-merlo':['Merlo',0],'telescopica-jcb-2':['JCB',1],'telescopica-jcb-3':['JCB',2],'6090mc':['6090MC',0],'6430-premium-2':['6430 Premium',1],'5090gh':['5090GH',0],'6140r':['6140R',0],'6115r':['6115R',0],'7230r':['7230R',0],'8430':['8430',0],'6530':['6530',0],'6130':['6130',0],'6120':['6120',0],'6610':['6610',0],'5075e':['5075E',0],'fendt-410-vario':['Fendt 410 Vario',0],'fendt-714-vario':['Fendt 714 Vario',0],'fendt-favorit-716-vario':['Fendt Favorit 716 Vario',0],'new-holland-tm175':['New Holland TM175',0],'jcb-fastrac-2150':['JCB Fastrac 2150',0],'telescopica-jd-3800':['John Deere 3800',0]};
+ 'renault-ares-640-rz':['Renault Ares 640 RZ',0],'telescopica-merlo':['Merlo',0],'telescopica-jcb-2':['JCB',1],'telescopica-jcb-3':['JCB',2],'6090mc':['6090MC',0],'6430-premium-2':['6430 Premium',1],'5090gh':['5090GH',0],'6140r':['6140R',0],'6115r':['6115R',0],'7230r':['7230R',0],'8430':['8430',0],'6530':['6530',0],'6130':['6130',0],'6120':['6120',0],'6610':['6610',0],'5075e':['5075E',0],'fendt-410-vario':['Fendt 410 Vario',0],'fendt-714-vario':['Fendt 714 Vario',0],'fendt-favorit-716-vario':['Fendt Favorit 716 Vario',0],'new-holland-tm175':['New Holland TM175',0],'jcb-fastrac-2150':['JCB Fastrac 2150',0],'telescopica-jd-3800':['John Deere 3800',0],'4755':['4755',0],'4255':['4255',0],'6800':['6800',0]};
 // portada del modelo cuando las fotos nuevas de la unidad 1 son solo de interior
 var FU_PORTADA={'6125M':'img/stock/6125m-pala.jpg'};
 // la unidad 1 sin fotos nuevas conserva las fotos que ya tenía la web (salvo ilustraciones)
@@ -252,6 +256,8 @@ STOCK.forEach(t=>{t.fotosWeb=(t.fotos||[]).filter(f=>!/ilus-/.test(f))});
 Object.entries(FU_MAPA).forEach(([c,[m,i]])=>{const t=STOCK.find(x=>x.m===m);if(t&&t.u[i])t.u[i].fotos=Array.from({length:FU[c]},(_,k)=>'img/u/'+c+'/'+String(k+1).padStart(2,'0')+'.jpg')});
 STOCK.forEach(t=>{if(t.m==='6110M')t.anos='2020'});
 STOCK.forEach(t=>{if(t.m==='5075E'&&t.used)t.anos='2022'});
+// fichas orientativas de las altas del 09-12-2026 (modelos clásicos)
+STOCK.forEach(t=>{if(t.m==='4755'||t.m==='4255'){t.mot='6 cil. 7,6 L';t.anos='1989–1992'}if(t.m==='6800'){t.mot='6 cil. 6,8 L';t.anos='1994–1997'}});
 // 6910 Premium (Manu, 20-11-2026): serie 6010; 140 CV según tractordata / OCDE (Manu había puesto 135)
 STOCK.forEach(t=>{if(t.m==='6910 Premium'){t.mot='6 cil. 6,8 L';t.tr='PowrQuad / AutoQuad';t.anos='1997–2002'}});
 STOCK.forEach(t=>{if(t.m==='6090MC'){t.mot='4 cil. 4,5 L';t.tr='PowrQuad'}});
@@ -288,6 +294,7 @@ var BLACK_FRIDAY={activo:true,hasta:'2026-12-05'};  // banner Black Friday: «Pr
 // La portada enseña sola los 12 últimos (más reciente primero) que tengan fotos y no estén vendidos, y pasan solos como un carrusel.
 // Dentro del mismo día manda el orden de esta lista (primero John Deere, luego otras marcas).
 var ALTAS=[
+ ['2026-12-09','4755',0],['2026-12-09','4255',0],['2026-12-09','6800',0],
  ['2026-12-05','8430',0],['2026-12-05','7230R',0],['2026-12-05','6140R',0],['2026-12-05','6115R',0],
  ['2026-12-05','6530',0],['2026-12-05','6130',0],['2026-12-05','6120',0],['2026-12-05','6610',0],['2026-12-05','5075E',0],
  ['2026-12-05','Fendt 410 Vario',0],['2026-12-05','Fendt 714 Vario',0],['2026-12-05','Fendt Favorit 716 Vario',0],
