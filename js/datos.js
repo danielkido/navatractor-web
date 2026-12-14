@@ -286,7 +286,7 @@ STOCK.forEach(t=>{
 // ===== DÍA DE NAVE: el día que Javi está en la nave de Pinarejo =====
 // Para anunciar otro día, cambia la fecha (AAAA-MM-DD). Para quitar el aviso, pon activo:false.
 // El aviso se oculta solo al día siguiente de la fecha.
-var DIA_NAVE={activo:true,fecha:'2026-12-19'};  // puertas abiertas sábado 19-12 (audio de Dani, 14-12-2026)
+var DIA_NAVE={activo:true,fecha:'2026-12-19'};  // puertas abiertas sábado 19-12 (Manu, 14-12-2026)
 var BLACK_FRIDAY={activo:true,hasta:'2026-12-05'};  // banner Black Friday: «Próximamente» hasta que OFERTAS_ON=true; se quita solo el 2-12 (Manu, 22-11: ofertas hasta el martes 1-12 incluido)
 
 // ===== «RECIÉN LLEGADOS» (portada): fecha de alta de cada tractor =====
