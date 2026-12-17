@@ -984,20 +984,12 @@ addEventListener('resize',colocar);colocar();
 
 /* catálogo */
 /* clasificación por gama (orden de aparición) */
-const GAMAS=[
- ['6r','Serie R','2011–2021 · 110–250 CV'],
- ['7000','Serie 7020 / 7030','2003–2010 · 180–240 CV'],
- ['6000','Serie 6020 / 6030','2002–2012 · 100–160 CV'],
- ['6010','Serie 6010','1997–2002 · 140 CV'],
- ['6m','Serie 6M y 6RC','90–150 CV'],
- ['5','Serie 5','5090GH · 5100R · 5125R · 5720'],
- ['util','Clásicos','3350 · 2450M'],
- ['otras','Otras marcas','New Holland · Massey Ferguson · Renault'],
- ['tel','Telescópicas','Merlo · JCB']];
-const gamaDe=t=>t.s==='tel'?'tel':t.marca?'otras':/^[23]\d{3}/.test(t.m)?'util':/^5\d{3}/.test(t.m)?'5':/^\d{4}R$/.test(t.m)?'6r':/RC$|MC?$/.test(t.m.split(' ')[0])?'6m':/^7/.test(t.m)?'7000':/^6\d[23]0/.test(t.m)?'6000':/^6\d10\b/.test(t.m)?'6010':'util';
+/* los apartados y su orden están en js/datos.js (GAMAS, gamaDe, ordenGama) */
 STOCK.forEach(t=>t.g=gamaDe(t));
-const ordenar=l=>l.slice().sort((a,b)=>GAMAS.findIndex(g=>g[0]===a.g)-GAMAS.findIndex(g=>g[0]===b.g)||(a.vendido-b.vendido)||(b.dest-a.dest)||b.cv-a.cv);
-const F=[['todos','Todos'],...GAMAS.map(g=>[g[0],g[1]])];
+const subGama=(g,m)=>{if(g[0]==='otras'||g[0]==='tel'||g[0]==='rem'){const v=[...new Set(m.map(t=>t.marca||t.m))];return v.join(' · ')}
+  const cv=m.map(t=>t.cv).filter(Boolean);if(!cv.length)return '';const a=Math.min(...cv),b=Math.max(...cv);return a===b?a+' CV':a+'–'+b+' CV'};
+const ordenar=l=>l.slice().sort(ordenGama);
+const F=[['todos','Todos'],...GAMAS.filter(g=>STOCK.some(t=>t.g===g[0])).map(g=>[g[0],g[1]])];
 let f='todos';
 /* filtros que más piden: pala, potencia y precio (se combinan con la serie y la búsqueda) */
 const FX={pr:['Precio',[['0-40000','Hasta 40.000 €'],['40001-60000','De 40.000 a 60.000 €'],['60001-80000','De 60.000 a 80.000 €'],['80001-9999999','Más de 80.000 €']]],cv:['Potencia',[['0-110','Hasta 110 CV'],['111-150','De 110 a 150 CV'],['151-200','De 150 a 200 CV'],['201-999','Más de 200 CV']]],pala:['Pala',[['con','Con pala'],['sin','Sin pala']]]};
@@ -1036,7 +1028,7 @@ function tarjeta(t){
 function pintar(){
   const l=ordenar(lista());
   const nv=l.filter(t=>t.vendido).length;$('#cuenta').innerHTML=l.length?`<b>${l.length-nv} modelos</b> en la nave${nv?` · ${nv} ${nv===1?'vendido':'vendidos'}`:''}`:'No hay ninguno así ahora mismo. Agenda una llamada y te avisamos cuando entre.';
-  $('#grid').innerHTML=GAMAS.map(g=>{const m=l.filter(t=>t.g===g[0]);return m.length?`<div class="grp" id="g-${g[0]}"><h3>${g[1]}</h3><span>${g[2]} · ${m.length} ${m.length===1?'modelo':'modelos'}</span></div>`+m.map(tarjeta).join(''):''}).join('');
+  $('#grid').innerHTML=GAMAS.map(g=>{const m=l.filter(t=>t.g===g[0]);return m.length?`<div class="grp" id="g-${g[0]}"><h3>${g[1]}</h3><span>${subGama(g,m)?subGama(g,m)+' · ':''}${m.length} ${m.length===1?'modelo':'modelos'}</span></div>`+m.map(tarjeta).join(''):''}).join('');
   inclinar();
 }
 /* inclinación 3D de las tarjetas (solo con ratón) */
@@ -1258,7 +1250,7 @@ function abrirVisita(){const f=fechaNave();abrir('',f?'Quiero visitar la nave el
 {const f=fechaNave();if(f){const corta=new Date(DIA_NAVE.fecha+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(',','').replace(/\./g,'');
   const b=$('#naveBar');const F=f[0].toUpperCase()+f.slice(1),C=corta[0].toUpperCase()+corta.slice(1);const FL=F.split(' ')[0]+' '+C.split(' ').slice(1).join(' ');b.innerHTML=`<span class="nb-l">📍 Puertas abiertas el <b>${f}</b> en nuestra nave de Pinarejo (Cuenca)</span><span class="nb-c"><span>📍 Puertas abiertas · <b>${C}</b></span><span>Nave de Pinarejo (Cuenca)</span></span><button onclick="abrirVisita()">Reserva tu visita</button>`;b.hidden=false;document.documentElement.classList.add('con-nave');
   const alto=()=>document.documentElement.style.setProperty('--nb',b.offsetHeight+'px');alto();addEventListener('resize',alto)}
-  if(f&&new URLSearchParams(location.search).get('visita')!==null)setTimeout(abrirVisita,400)}
+  if(f&&(new URLSearchParams(location.search).get('visita')!==null||/^\/visita(\.html)?\/?$/.test(location.pathname)))setTimeout(abrirVisita,400)}
 /* banner Black Friday (solo si no hay día de nave): toda la barra lleva al catálogo */
 {const B=typeof BLACK_FRIDAY!=='undefined'&&BLACK_FRIDAY,h=new Date(),hoy=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');
   if(B&&B.activo&&hoy<=B.hasta&&!fechaNave()){const b=$('#naveBar');b.classList.add('bf');b.setAttribute('role','link');b.onclick=()=>{if(typeof OFERTAS_ON!=='undefined'&&OFERTAS_ON&&$('#destacados.bf-on')){const d=$('#destacados');scrollTo({top:d.getBoundingClientRect().top+scrollY-(b.offsetHeight||0)-10,behavior:'smooth'})}else abrirCat()};

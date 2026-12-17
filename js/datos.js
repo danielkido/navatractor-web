@@ -306,3 +306,43 @@ var ALTAS=[
  ['2026-11-14','7920',0],['2026-11-14','6210R',1],['2026-11-14','7920',1],['2026-11-14','6105R',0],['2026-11-14','7820',0],
  ['2026-11-14','6110M',0],['2026-11-14','6125M',1],['2026-11-14','6420 S',0]
 ];
+
+// ===== RETIRADOS DE LA WEB (no se publican de momento) =====
+// 4755 y 4255: Javi dice que de momento no se publican (Manu, 17-12-2026). Sus páginas antiguas llevan al catálogo.
+var RETIRADOS=['4755','4255'];
+STOCK=STOCK.filter(t=>!RETIRADOS.includes(t.m));
+ALTAS=ALTAS.filter(a=>!RETIRADOS.includes(a[1]));
+
+// ===== APARTADOS DEL CATÁLOGO (orden de Manu, 17-12-2026) =====
+// Cada modelo John Deere va en su apartado POR NOMBRE. Un tractor nuevo que no esté aquí NO cae en «Clásicos»:
+// construir.py se para y avisa, y se pregunta a Dani en qué serie va.
+// Dentro de cada apartado: de más CV a menos y los vendidos al final (a igualdad de CV, el orden de esta lista).
+var GAMAS=[
+ ['r','Serie R',['6250R','7230R','6215R','6210R','6195R','6190R','6175R','6170R','6155R','6140R','6135R','6115R','6105R','5125R','5100R','6110R']],
+ ['m','Serie M',['6125M','6115M','6110M','6090MC','6150M','6110RC']],
+ ['30','Serie 30',['8430','7530 Premium','6930 Premium','6830 Premium','6630 Premium','6530','6430 Premium','6330 Premium','6230 Premium','6130']],
+ ['20','Serie 20',['7920','7820','6920 S','6820','6620','6420 S','6520','6220 Premium','6220 SE','6120','5720','6320']],
+ ['10','Serie 10',['6910 Premium','6610']],
+ ['gh','Serie GH',['5090GH']],
+ ['e','Serie E',['5075E']],
+ ['cla','Clásicos',['3350','6800','2450M']],
+ ['otras','Otras marcas',[]],
+ ['tel','Telescópicas',[]],
+ ['rem','Remolques',[]]
+];
+var MARCAS_ORDEN=['New Holland','JCB','Fendt','Massey Ferguson','Renault'];
+function gamaDe(t){
+  if(t.s==='tel')return 'tel';
+  if(/remolque/i.test(t.m))return 'rem';
+  if(t.marca)return 'otras';
+  const g=GAMAS.find(g=>g[2].includes(t.m));
+  return g?g[0]:'sin';   // 'sin' = sin clasificar: construir.py no deja publicar
+}
+function ordenGama(a,b){
+  const ga=gamaDe(a),gb=gamaDe(b),ia=GAMAS.findIndex(g=>g[0]===ga),ib=GAMAS.findIndex(g=>g[0]===gb);
+  if(ia!==ib)return ia-ib;
+  if(ga==='otras'){const d=MARCAS_ORDEN.indexOf(a.marca)-MARCAS_ORDEN.indexOf(b.marca);if(d)return d}
+  if(!!a.vendido!==!!b.vendido)return a.vendido?1:-1;
+  if((b.cv||0)!==(a.cv||0))return (b.cv||0)-(a.cv||0);
+  const l=(GAMAS[ia]||[,,[]])[2];return l.indexOf(a.m)-l.indexOf(b.m);
+}
