@@ -143,7 +143,7 @@ var UNI={
  '7820':[[8900,60000,'Suspensión delantera, cambio PowrQuad, 4 neumáticos nuevos'],[8900,54000,'Suspensión delantera, cambio PowrQuad, 4 neumáticos nuevos'],[8900,54000,'Suspensión delantera, cambio PowrQuad, 4 neumáticos nuevos'],[8900,54000,'Suspensión delantera, cambio PowrQuad, 4 neumáticos nuevos']],
  '7530 Premium':[[7400,55000,'Suspensión delantera, suspensión trasera, 50 km/h, equipo de aire, cambio PowrQuad, 4 neumáticos nuevos'],[7700,55000,'Suspensión delantera, suspensión en cabina, cambio PowrQuad'],[7400,55000,'Suspensión delantera, suspensión en cabina, 4 neumáticos nuevos, 50 km/h, equipo de aire, cambio AutoPowr']],
  '6920 S':[[8700,41000,'Tripuntal delantero con TDF, suspensión delantera, suspensión en cabina, equipo de aire, 50 km/h']],
- '6930 Premium':[[8100,45000,'Suspensión delantera, suspensión en cabina, equipo de aire, 50 km/h'],[8000,45000,'Suspensión delantera, suspensión en cabina, equipo de aire, 50 km/h, cambio PowrQuad, 2 neumáticos delanteros nuevos']],
+ '6930 Premium':[[8100,45000,'Suspensión delantera, suspensión en cabina, equipo de aire, 50 km/h'],[8000,45000,'Suspensión delantera, suspensión en cabina, equipo de aire, 50 km/h, cambio PowrQuad, 2 neumáticos delanteros nuevos'],[6800,47000,'Tripuntal delantero, suspensión delantera, suspensión en cabina, cambio AutoPowr, 4 neumáticos nuevos']],
  '6830 Premium':[[8100,45000,'Suspensión delantera, suspensión trasera, 50 km/h, equipo de aire, 4 neumáticos nuevos']],
  '6630 Premium':[[7700,43000,'Suspensión delantera, equipo de aire, 50 km/h, 2 neumáticos delanteros nuevos'],[8700,43000,'Tripuntal delantero, suspensión delantera, cambio AutoPowr']],
  '6910 Premium':[[9000,31000,'4 neumáticos nuevos']],
@@ -185,7 +185,7 @@ var UNI={
  'Fendt Favorit 716 Vario':[[13000,32000,'']],
  'New Holland TM175':[[11000,27000,'']],
  'JCB Fastrac 2150':[[9000,36000,'']],
- 'John Deere 3800':[[0,30000,'']],  // telescópica
+ 'John Deere 3800':[[8000,30000,'']],  // telescópica · 8.000 h (Manu 17-12); 30.000 € hasta que Javi confirme
  'Renault Ares 640 RZ':[[12000,30000,'Pala Tenias Evolution TE30 nueva']],
  'Merlo':[[0,26000,'',1]],  // VENDIDA (Manu, 27-11-2026)
  'JCB':[[6000,36000,''],[8000,36000,''],[8000,36000,'']],  // Manu 09-12: una de 6.000 h y las otras de 8.000 h (Javier confirma si hay tercera)
@@ -243,8 +243,8 @@ ACC={
 STOCK.forEach(t=>{t.conPala=t.u.some(x=>!x.vendido&&x.extras.some(e=>/^pala /i.test(e)))});
 
 // Fotos por unidad del paquete de Manuel (28-10-2026), en img/u/<carpeta>/NN.jpg (la 01 es la portada)
-var FU={"6220-3":2,"7530-premium-3":2,"6430-premium-2":13,"6090mc":5,"6140r":4,"6115r":3,"7230r":4,"8430":2,"6530":4,"6130":4,"6120":4,"6610":3,"5075e":3,"fendt-410-vario":3,"fendt-714-vario":2,"fendt-favorit-716-vario":2,"new-holland-tm175":4,"jcb-fastrac-2150":4,"telescopica-jd-3800":3,"5090gh":5,"6330-premium":8,"6920s":9,"6820-4":10,"6630-2":13,"6910-premium":15,"6420s-3":9,"6930-2":13,"5100r":3,"5125r":10,"5720":7,"6110rc":14,"6125m":3,"6125m-2":6,"6135r":13,"6155r":8,"6220":11,"6250r":9,"6430-premium":13,"6620":13,"7530-premium":15,"7820":11,"telescopica-merlo":6,"5100r-2":3,"5720-2":11,"6115m-2":8,"6135r-2":9,"6150m":8,"6155r-2":11,"6155r-3":11,"6110m":5,"7920":6,"7920-2":6,"6105r":8,"6170r":6,"6175r":6,"6195r":6,"6195r-2":11,"6210r":14,"6210r-2":3,"6215r":5,"6215r-2":10,"6220-2":6,"6220-se":13,"6230-premium":12,"6520-2":6,"6620-2":10,"6620-3":8,"7530-premium-2":9,"renault-ares-640-rz":6,"telescopica-jcb-2":10,"telescopica-jcb-3":5,"6215r-3":10,"6215r-4":9,"6215r-5":8,"4755":3,"4255":3,"6800":3};
-var FU_MAPA={'6330-premium':['6330 Premium',0],'6920s':['6920 S',0],'6820-4':['6820',3],'6630-2':['6630 Premium',1],'6910-premium':['6910 Premium',0],'6420s-3':['6420 S',2],'6930-2':['6930 Premium',1],'5100r':['5100R',0],'5100r-2':['5100R',1],'5125r':['5125R',0],'5720':['5720',0],'5720-2':['5720',1],'6110rc':['6110RC',0],'6125m':['6125M',0],'6125m-2':['6125M',1],'6115m-2':['6115M',1],
+var FU={"6220-3":2,"7530-premium-3":2,"6430-premium-2":13,"6090mc":5,"6140r":4,"6115r":3,"7230r":4,"8430":13,"6930-3":11,"td5050":2,"6530":4,"6130":4,"6120":4,"6610":3,"5075e":3,"fendt-410-vario":3,"fendt-714-vario":2,"fendt-favorit-716-vario":2,"new-holland-tm175":4,"jcb-fastrac-2150":4,"telescopica-jd-3800":3,"5090gh":5,"6330-premium":8,"6920s":9,"6820-4":10,"6630-2":13,"6910-premium":15,"6420s-3":9,"6930-2":13,"5100r":3,"5125r":10,"5720":7,"6110rc":14,"6125m":3,"6125m-2":6,"6135r":13,"6155r":8,"6220":11,"6250r":9,"6430-premium":13,"6620":13,"7530-premium":15,"7820":11,"telescopica-merlo":6,"5100r-2":3,"5720-2":11,"6115m-2":8,"6135r-2":9,"6150m":8,"6155r-2":11,"6155r-3":11,"6110m":5,"7920":6,"7920-2":6,"6105r":8,"6170r":6,"6175r":6,"6195r":6,"6195r-2":11,"6210r":14,"6210r-2":3,"6215r":5,"6215r-2":10,"6220-2":6,"6220-se":13,"6230-premium":12,"6520-2":6,"6620-2":10,"6620-3":8,"7530-premium-2":9,"renault-ares-640-rz":6,"telescopica-jcb-2":10,"telescopica-jcb-3":5,"6215r-3":10,"6215r-4":9,"6215r-5":8,"4755":3,"4255":3,"6800":3};
+var FU_MAPA={'6930-3':['6930 Premium',2],'td5050':['New Holland TD5050',0],'6330-premium':['6330 Premium',0],'6920s':['6920 S',0],'6820-4':['6820',3],'6630-2':['6630 Premium',1],'6910-premium':['6910 Premium',0],'6420s-3':['6420 S',2],'6930-2':['6930 Premium',1],'5100r':['5100R',0],'5100r-2':['5100R',1],'5125r':['5125R',0],'5720':['5720',0],'5720-2':['5720',1],'6110rc':['6110RC',0],'6125m':['6125M',0],'6125m-2':['6125M',1],'6115m-2':['6115M',1],
  '6135r':['6135R',0],'6135r-2':['6135R',1],'6150m':['6150M',0],'6155r':['6155R',0],'6155r-2':['6155R',1],'6155r-3':['6155R',2],'6110m':['6110M',0],'7920':['7920',0],'7920-2':['7920',1],'6105r':['6105R',0],'6170r':['6170R',0],'6175r':['6175R',0],'6195r':['6195R',0],'6195r-2':['6195R',1],'6210r':['6210R',0],'6210r-2':['6210R',1],'6215r':['6215R',0],'6215r-2':['6215R',1],'6215r-3':['6215R',2],'6215r-4':['6215R',3],'6215r-5':['6215R',4],
  '6220':['6220 Premium',0],'6220-2':['6220 Premium',1],'6220-se':['6220 SE',0],'6230-premium':['6230 Premium',0],'6250r':['6250R',0],'6430-premium':['6430 Premium',0],'6520-2':['6520',1],
  '6620':['6620',0],'6620-2':['6620',1],'6620-3':['6620',2],'7530-premium':['7530 Premium',0],'7530-premium-2':['7530 Premium',1],'7530-premium-3':['7530 Premium',2],'6220-3':['6220 Premium',2],'7820':['7820',0],
@@ -294,6 +294,7 @@ var BLACK_FRIDAY={activo:true,hasta:'2026-12-05'};  // banner Black Friday: «Pr
 // La portada enseña sola los 12 últimos (más reciente primero) que tengan fotos y no estén vendidos, y pasan solos como un carrusel.
 // Dentro del mismo día manda el orden de esta lista (primero John Deere, luego otras marcas).
 var ALTAS=[
+ ['2026-12-17','6930 Premium',2],
  ['2026-12-09','4755',0],['2026-12-09','4255',0],['2026-12-09','6800',0],
  ['2026-12-05','8430',0],['2026-12-05','7230R',0],['2026-12-05','6140R',0],['2026-12-05','6115R',0],
  ['2026-12-05','6530',0],['2026-12-05','6130',0],['2026-12-05','6120',0],['2026-12-05','6610',0],['2026-12-05','5075E',0],
